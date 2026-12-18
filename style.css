@@ -1,0 +1,139 @@
+:root{--green:#00ff88;--cyan:#00e5ff;--red:#ff3b5c;--line:#25404a;--panel:#101820;--display:Orbitron,'Arial Black',Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:#050a0e;color:#f0f6fc;font:14px 'JetBrains Mono',monospace;margin:0;min-height:100svh;display:flex;flex-direction:column}
+body:before,#rain,body:after,#boot{position:fixed;inset:0;pointer-events:none}
+body:before{content:'';background:linear-gradient(#103d401f 1px,transparent 1px),linear-gradient(90deg,#103d401f 1px,transparent 1px),radial-gradient(ellipse at 70% 40%,#06303273,transparent 62%);background-size:48px 48px,48px 48px,auto;z-index:-2}
+#rain{opacity:.18;z-index:-1}
+body:after{content:'';background:repeating-linear-gradient(transparent 0 3px,#0001 3px 4px)}
+#boot{background:#050a0e;display:grid;place-items:center;color:var(--green);animation:out .7s forwards;z-index:4}
+header,footer,.row,.brand,.tools,.record,.field,.pair,button,i,#keys div,#slots{display:flex;align-items:center}
+header,footer,.row{justify-content:space-between;gap:10px}
+header,footer{padding:18px 5%;background:#050a0ebd;border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);border-bottom:none;font-size:11px;letter-spacing:1.5px;color:#88a0ab}
+.brand{font:900 17px var(--display);letter-spacing:2px;gap:10px}
+.brand svg,i svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;width:18px}
+.brand svg{width:30px;color:var(--green)}
+.tools{gap:24px}
+.record{gap:10px;font-size:12px;color:#abbfc9}
+.record i,small,h2,#time{color:var(--cyan)}
+strong,em,footer b,#lives,#sound,.win{color:var(--green)}
+strong{font-size:17px}
+button,input{font:inherit;color:inherit}
+button,.field{border:1px solid #30505a;border-radius:7px;background:#101c24cc;min-height:46px;padding:0 14px;gap:10px}
+button{justify-content:center;cursor:pointer;font-weight:bold;font-size:13px;transition:.2s;touch-action:manipulation}
+button:enabled:hover,.field:focus-within,button:focus-visible{border-color:var(--green);box-shadow:0 0 18px #00ff8826;transform:translateY(-2px)}
+#sound{min-height:36px;font-size:12px}
+main{margin:auto;width:min(1100px,90%);padding:34px 0}
+#home,#game{display:grid;grid-template-columns:46% 54%;align-items:center;animation:enter .4s}
+.intro{padding-left:4%}
+small,label{font-size:12px;letter-spacing:2px;font-weight:bold}
+.eyebrow:before{content:'';display:inline-block;width:40px;border-top:2px solid;vertical-align:middle;margin-right:14px}
+h1{font:italic 1000 clamp(46px,5.8vw,76px)/1 var(--display);letter-spacing:-.045em;margin:19px 0 10px;animation:glitch 6s infinite}
+em{text-shadow:0 0 26px #00ff8838}
+h2{font:700 clamp(16px,1.7vw,22px) var(--display);letter-spacing:.36em;margin:0}
+form{margin-top:38px;max-width:420px}
+label{color:#aec1cd}
+.field{margin:9px 0 14px;min-height:52px;color:#92a8b6}
+input{background:none;border:none;outline:none;width:100%;min-width:0;color:white;font-size:16px}
+.primary{width:100%;min-height:54px;background:var(--green);color:#031811;font:900 16px var(--display);letter-spacing:1.5px;border:none;box-shadow:0 0 24px #00ff8829;position:relative}
+.primary span{position:absolute;right:20px;font:26px monospace}
+.primary svg{fill:currentColor}
+.primary:hover{filter:brightness(1.14)}
+.pair{gap:12px;margin-top:12px}
+.pair button,.controls button{flex:1;padding:0 4px}
+.pair i{color:var(--cyan)}
+.portrait svg,#figure svg{width:100%;display:block}
+.light{filter:drop-shadow(0 0 9px #00ff88)}
+.spin{transform-origin:300px 292px;animation:spin 30s linear infinite}
+/* Panel sesi dan tombol huruf */
+#game{grid-template-columns:4fr 6fr;gap:20px;align-items:stretch}
+article,dialog{padding:clamp(16px,2.4vw,32px);background:#101820e8;backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;min-width:0;box-shadow:0 16px 60px #0004}
+#figure{background:radial-gradient(#06383e80,#08141bf0);display:flex;flex-direction:column}
+#figure svg{margin:auto;max-height:420px}
+#robot>*{visibility:hidden}
+#robot .visible{visibility:visible;animation:enter .35s}
+#console>.row{margin-bottom:12px}
+#player{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:42%}
+progress{width:100%;height:6px;accent-color:var(--green)}
+#slots{gap:4px;justify-content:center;margin:32px 0 18px}
+#slots b{width:10%;max-width:44px;text-align:center;background:#071219;border-bottom:2px solid var(--cyan);font-size:clamp(16px,2vw,26px);line-height:2;color:var(--green)}
+#hint{min-height:4.6em;line-height:1.55;color:#cedfe8}
+#hint:before{content:'PETUNJUK  /  ';color:var(--cyan);font-weight:bold}
+#keys div{gap:5px;justify-content:center;margin:6px 0}
+#keys button{width:9%;padding:0;min-height:43px;font-size:16px}
+#keys .yes,#keys .no{animation:enter .2s;border-color:currentColor}
+.yes{color:var(--green);background:#00ff8817}
+.no,.lost,.alarm{color:var(--red)!important;background:#ff3b5c14}
+.alarm{animation:pulse .7s infinite alternate}
+.controls{margin:24px 0 0!important}
+.shake{animation:shake .3s}
+dialog{width:min(510px,94%);color:white;text-align:center;max-height:92svh;overflow:auto;background:#0c161ef7}
+dialog[open]{animation:enter .25s}
+dialog::backdrop{background:#010608c9;backdrop-filter:blur(5px)}
+dialog h2{letter-spacing:1px;margin-bottom:18px;font-size:22px}
+dialog p,li{line-height:1.65;color:#c1d4df}
+li{text-align:left;margin:9px 0}
+dialog>button{width:100%;margin-top:12px}
+.choice{justify-content:space-between;color:var(--green)}
+.choice span{color:white;font-weight:400}
+dialog label{display:block;margin:24px 0 12px;letter-spacing:0}
+input[type=checkbox]{width:auto;accent-color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:7px 3px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+td:nth-child(2){max-width:100px}
+.lost{animation:glitch 1s infinite}
+.spark{position:absolute;width:4px;height:7px;background:var(--green);top:0;pointer-events:none;animation:fall 1.5s both}
+@keyframes fall{to{transform:translateY(38vh) rotate(400deg);opacity:0}}
+@keyframes out{60%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes enter{from{opacity:0;transform:translateY(9px)}}
+@keyframes glitch{0%,92%,97%,100%{transform:none}93%,96%{transform:translateX(-3px);text-shadow:4px 0 #ff3b5c,-4px 0 #00e5ff}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shake{25%,75%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+@keyframes pulse{to{opacity:.55}}
+@media(max-width:900px){
+#game{grid-template-columns:35% 1fr;gap:12px}
+.intro{padding:0}
+.pair button{font-size:11px;gap:5px}
+}
+@media(max-width:730px){
+header,footer{padding:12px 4%}
+.brand{font-size:11px;gap:5px;letter-spacing:1px}
+.brand svg{width:22px}
+.tools,.record{gap:6px}
+.record{font-size:0}
+.record i svg{width:15px}
+strong{font-size:14px}
+#sound{padding:0 7px;font-size:10px;gap:4px}
+footer{font-size:9px;letter-spacing:.5px}
+main{width:94%;padding:14px 0}
+#home,#game{display:flex;flex-direction:column}
+.portrait{order:-1;width:min(60vw,28svh);margin-bottom:5px}
+.intro{width:min(94%,410px);text-align:center}
+h1{font-size:clamp(35px,10vw,52px);margin:10px 0}
+h2{font-size:15px}
+form{text-align:left;margin:22px 0 12px}
+.pair{gap:6px}
+article{padding:12px}
+#figure svg{height:clamp(115px,21svh,200px)}
+#slots{gap:3px;margin:18px 0 8px}
+#keys div{gap:3px}
+#keys button{flex:0 1 10%;max-width:45px;min-height:40px;font-size:14px}
+#hint{font-size:13px;min-height:3.1em}
+.controls{margin-top:15px!important;gap:5px}
+.controls button,.row{font-size:12px;gap:5px}
+dialog{padding:18px 12px}
+table{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#boot,#rain{display:none}}
+/* Jaga label tetap terbaca pada layar sempit. */
+@media(max-width:380px){
+  .brand{font-size:10px}
+  .tools{gap:3px}
+  .pair button{font-size:10px}
+  .controls i{display:none}
+  .choice{padding:0 8px;font-size:12px}
+  .row{font-size:11px}
+  #player{max-width:30%}
+  #lives{letter-spacing:-1px}
+}
