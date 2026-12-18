@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Hangman – Decode or Die</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header>
+  <b class="brand"><svg viewBox="0 0 32 36"><path d="M16 2 30 7V17Q30 26 16 34Q2 26 2 17V7Z M10 13 15 18 10 23 M17 23H23"/></svg> CYBER OPS</b>
+  <div class="tools"><span class="record"><i data-icon="cup"></i> HIGH SCORE <strong id="best"></strong></span><button id="sound" onclick="toggleSound()"></button></div>
+</header>
+<main>
+<section id="home">
+  <div class="intro">
+    <small class="eyebrow">EVERY LETTER MATTERS</small>
+    <h1>CYBER<br><em>HANGMAN</em></h1>
+    <h2>DECODE OR DIE</h2>
+    <form id="login">
+      <label for="agent">NAMA PEMAIN</label>
+      <div class="field"><i data-icon="user"></i><input id="agent" maxlength="18" autocomplete="off" placeholder="Masukkan nama agen" required pattern=".*\S.*"></div>
+      <button class="primary"><i data-icon="play"></i> START GAME <span>»</span></button>
+      <div class="pair"><button type="button" onclick="help()"><i data-icon="help"></i> HOW TO PLAY</button><button type="button" onclick="ranking()"><i data-icon="cup"></i> LEADERBOARD</button></div>
+    </form>
+  </div>
+  <div class="portrait" aria-hidden="true">
+  <svg viewBox="0 0 600 600">
+    <defs>
+      <linearGradient id="steel" x2=".9" y2=".35"><stop stop-color="#00ffae"/><stop offset=".09" stop-color="#176757"/><stop offset=".32" stop-color="#112d32"/><stop offset=".73" stop-color="#081119"/><stop offset=".95" stop-color="#124556"/><stop offset="1" stop-color="#00e5ff"/></linearGradient>
+      <linearGradient id="mask" x2=".2" y2="1"><stop stop-color="#254852"/><stop offset=".6" stop-color="#0b1c26"/><stop offset="1" stop-color="#071015"/></linearGradient>
+      <radialGradient id="aura"><stop stop-color="#00ff88" stop-opacity=".24"/><stop offset="1" stop-color="#00ff88" stop-opacity="0"/></radialGradient>
+      <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H6" stroke="#00ffac" opacity=".16"/></pattern>
+      <g id="half">
+        <path fill="url(#steel)" d="M300 62 237 73 190 102 154 167 123 269 117 325 153 394 68 434 28 509 161 547 300 565Z"/>
+        <path fill="#071119" d="M300 123 231 149 177 208 159 293 193 389 300 489Z"/>
+        <path fill="#123538" d="M300 81 246 93 201 115 161 195 222 139Z"/>
+        <path fill="#173b42" d="M126 312 176 196 151 301 182 372Z"/>
+        <path fill="#050a0e" d="M125 321 213 397 300 508V570L219 537 160 463Z"/>
+        <path fill="url(#mask)" stroke="#296264" d="M300 160 235 181 203 223 198 309 223 359 266 397 300 405Z"/>
+        <path fill="#03080e" d="M300 218 213 206 195 244 208 297 300 316Z"/>
+        <path fill="url(#mesh)" d="M300 218 213 206 195 244 208 297 300 316Z"/>
+        <path fill="#24434c" d="M206 305 254 317 268 373 230 341Z"/>
+        <path fill="#040a11" d="M300 294 272 302 250 344 270 390 300 399Z"/>
+        <path fill="none" stroke="#338183" stroke-width="4" d="M263 350 280 319 300 316 M269 362 284 334 300 331 M278 374 289 350 300 347"/>
+        <path fill="none" stroke="#00ffac" stroke-width="2" d="M300 123 231 149 177 208 159 293 M120 300 143 202 175 137 M39 491 76 440 155 403 M223 314 242 319 249 334 M177 424 242 496"/>
+        <path fill="#00ff96" class="light" d="M213 243 287 263 277 279 236 271Z"/>
+        <path fill="#d6fff6" d="M217 245 285 264 281 268 229 254Z"/>
+        <path fill="url(#mask)" stroke="#207175" d="M123 352 191 418 300 525V569L198 532 140 457Z"/>
+        <path fill="#02080c" d="M142 393 276 525 247 514 168 440Z"/>
+        <path fill="#00ffae" d="M159 416 201 458 179 445Z M89 457 127 439 132 449 91 466Z"/>
+        <path fill="none" stroke="#27747a" stroke-width="2" d="M64 508 89 482 138 464 179 516 M77 514 96 493 127 482 146 509"/>
+      </g>
+    </defs>
+    <circle cx="300" cy="292" r="300" fill="url(#aura)"/>
+    <g fill="none" stroke="#00ffa2" opacity=".58">
+      <circle cx="300" cy="292" r="246" stroke-dasharray="1 7" stroke-width="9"/>
+      <circle cx="300" cy="292" r="229" stroke-dasharray="360 18 12 10"/>
+      <circle cx="300" cy="292" r="216" stroke-width="5" stroke-dasharray="80 235 8 16" class="spin"/>
+      <path d="M38 149V93H94 M506 93H562V149 M38 400V456H94 M506 456H562V400 M10 292H590 M300 12V575"/>
+    </g>
+    <use href="#half"/><use href="#half" transform="translate(600) scale(-1 1)"/>
+    <path fill="url(#mesh)" d="M30 505H570L300 570Z"/>
+    <path stroke="#00ffc6" stroke-width="4" d="M12 322H102 M64 331H153 M411 171H532 M491 182H576 M371 511H548 M151 528H252"/>
+    <path stroke="#00e5ff" stroke-width="2" d="M104 190H190 M433 353H590 M26 444H114 M394 537H494"/>
+  </svg>
+  </div>
+</section>
+<section id="game" hidden>
+  <article id="figure">
+    <div class="row"><b id="lives"></b><span id="errors"></span></div>
+    <svg viewBox="0 0 320 330" aria-label="Tahapan robot Hangman">
+      <g stroke="#507780" stroke-width="8" fill="none"><path d="M25 310H285 M66 310V24H202V64 M66 85 127 24"/></g>
+      <path stroke="#00e5ff" stroke-width="2" d="M66 300V24H202V61"/>
+      <g id="robot" stroke="#00ff88" stroke-width="3" fill="#123237" stroke-linejoin="round">
+        <g><rect x="167" y="63" width="70" height="48" rx="14"/><path d="M180 82H224" stroke-width="9"/><path d="M191 100H213"/></g>
+        <g><path d="M171 121H233L225 193H179Z"/><circle cx="202" cy="151" r="12" fill="#00e5ff"/></g>
+        <path d="M161 126 145 136 133 198 152 201 164 152Z"/>
+        <path d="M243 126 259 136 271 198 252 201 240 152Z"/>
+        <path d="M181 202H197V276H162V262L178 255Z"/>
+        <path d="M207 202H223L226 255 242 262V276H207Z"/>
+      </g>
+    </svg>
+  </article>
+  <article id="console">
+    <div class="row"><small id="level"></small><b id="time"></b></div>
+    <div class="row"><span id="player"></span><span>Skor <strong id="score"></strong></span><span id="number"></span></div>
+    <progress id="progress" max="10"></progress>
+    <div id="slots" aria-live="polite"></div>
+    <p id="hint"></p>
+    <div id="keys"></div>
+    <div class="row controls"><button onclick="pauseGame()"><i data-icon="pause"></i> Pause</button><button onclick="confirmEnd(true)"><i data-icon="reset"></i> Restart</button><button onclick="confirmEnd(false)"><i data-icon="home"></i> Menu</button></div>
+  </article>
+</section>
+</main>
+<footer><span><b>●</b> SYSTEM ONLINE</span><!-- Edit nama kelompok di sini --><span>KELOMPOK XYLEN</span><span>V.1.0</span></footer>
+<dialog id="popup" aria-labelledby="title"></dialog>
+<div id="boot"> &gt; INITIALIZING CYBER OPS_</div>
+</body>
+</html>
